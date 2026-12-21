@@ -1,13 +1,11 @@
 ![Python](https://img.shields.io/badge/Python-3-blue)
 ![CLI](https://img.shields.io/badge/Interface-Rich%20CLI-green)
-![Persistência](https://img.shields.io/badge/Dados-CSV-orange)
+![Persistência](https://img.shields.io/badge/Dados-PostgreSQL-blue)
 ![Status](https://img.shields.io/badge/status-concluded-brightgreen)
 
-# Sistema de Academia // Projeto Final Introdução à Programação
+# Sistema de Academia // Projeto Adaptado para uso de banco de dados local
 
-Projeto final da disciplina de **Introdução à Programação** no **IFRN**, simulando um sistema de gerenciamento de academia via terminal com interface estilizada pela biblioteca **Rich**.
-
-O sistema permite cadastrar, listar, consultar, alterar e remover alunos e fichas de treino, com persistência de dados em arquivos **CSV**.
+O sistema permite cadastrar, listar, consultar, alterar e remover alunos e fichas de treino, com persistência de dados em **PostgreSQL**.
 
 ## Funcionalidades
 
@@ -24,15 +22,19 @@ O sistema permite cadastrar, listar, consultar, alterar e remover alunos e ficha
 
 - **Python 3.x**
 - **Rich** (biblioteca para formatação colorida no terminal)
+- **psycopg2-binary** (cliente PostgreSQL)
+- **python-dotenv** (carregamento das variáveis de ambiente)
+- **PostgreSQL** (banco de dados)
 
 ## Estrutura do Projeto
 
 ```text
 sistema-academia/
 ├── main.py          # Menu principal, interface com Rich e interação com o usuário
-├── lib.py           # Funções de manipulação de alunos, treinos e leitura/escrita em CSV
-├── alunos.csv       # Base de dados de alunos (já inclui dados de exemplo)
-├── treinos.csv      # Base de dados de treinos (já inclui dados de exemplo)
+├── lib.py           # Conexão e funções de acesso ao PostgreSQL
+├── schema.sql       # Estrutura das tabelas alunos e treinos
+├── .env.example     # Modelo da variável DATABASE_URL
+├── requirements.txt # Dependências Python
 └── README.md
 ```
 
@@ -43,17 +45,28 @@ sistema-academia/
 git clone https://github.com/J-Guilherme-Duarte/sistema-academia.git
 ```
 
+
 2. Acesse a pasta do projeto:
 ```bash
 cd sistema-academia
+git checkout versao-postgresql
 ```
 
-3. Instale a dependência necessária:
+3. Crie um ambiente virtual e instale as dependências:
 ```bash
-pip install rich
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-4. Execute o sistema:
+4. Copie `.env.example` para `.env` e configure `DATABASE_URL` com os dados do seu PostgreSQL.
+
+5. Crie as tabelas no banco:
+```bash
+psql -U usuario -d academia_db -f schema.sql
+```
+
+6. Execute o sistema:
 ```bash
 python main.py
 ```
@@ -63,10 +76,9 @@ python main.py
 - Lógica de programação e estruturas de repetição/decisão
 - Modularização de código em Python (`main.py` e `lib.py`)
 - Manipulação de matrizes (listas de listas) e *list comprehension*
-- Persistência de dados com o módulo nativo `csv`
+- Persistência de dados com PostgreSQL e `psycopg2`
 - Estilização de interface em linha de comando (CLI) com `rich`
 
 ## Autor
 
-- **Professor:** Demetrios Araujo Magalhaes Coutinho
-- [José Guilherme Duarte da Silva](https://github.com/J-Guilherme-Duarte)
+- José Guilherme Duarte da Silva
