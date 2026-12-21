@@ -34,7 +34,7 @@ def listar(conn):
         )
         return cursor.fetchall()
 
-#essa funcao remove um aluno da matriz de alunos
+#essa funcao remove um aluno do banco de dados
 def remover_aluno(conn, nome):
     with conn.cursor() as cursor:
         cursor.execute(
