@@ -9,6 +9,8 @@ Projeto final da disciplina de **Introdução à Programação** no **IFRN**, si
 
 O sistema permite cadastrar, listar, consultar, alterar e remover alunos e fichas de treino, com persistência de dados em arquivos **CSV**.
 
+> **Nota:** Esta branch (`main`) contém a versão original do projeto utilizando arquivos **CSV**. Para ver a versão adaptada com banco de dados **PostgreSQL**, vá para a branch [`versao-postgresql`](https://github.com/J-Guilherme-Duarte/sistema-academia/tree/versao-postgresql).
+
 ## Funcionalidades
 
 - **Cadastrar aluno:** Registro de nome, plano (`Mensal`, `Trimestral`, `Anual`) e data de vencimento.
